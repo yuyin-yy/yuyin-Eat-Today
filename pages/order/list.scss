@@ -1,0 +1,210 @@
+/* list.scss —— 对应 list.vue 的样式（通过 .vue 里的 @import 引入） */
+
+.page {
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 40rpx;
+}
+
+.tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 0 10rpx;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab {
+  flex: 1;
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.tab-text {
+  font-size: 26rpx;
+  color: $text-2;
+}
+
+.tab-count {
+  font-size: 19rpx;
+  color: #fff;
+  background: #d8cfc6;
+  border-radius: 16rpx;
+  padding: 0 8rpx;
+  margin-left: 6rpx;
+  min-width: 28rpx;
+  text-align: center;
+}
+
+.tab.on {
+  .tab-text {
+    color: $brand;
+    font-weight: 700;
+    font-size: 28rpx;
+  }
+
+  .tab-count {
+    background: $brand;
+  }
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 10rpx;
+  width: 44rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: $brand;
+}
+
+.list {
+  padding: 20rpx 24rpx 0;
+}
+
+.order {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid $line;
+}
+
+.time {
+  font-size: 21rpx;
+  color: #bdb1a6;
+}
+
+.status {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.thumb-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0 14rpx;
+}
+
+.thumbs {
+  display: flex;
+  align-items: center;
+}
+
+.thumb {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 14rpx;
+  background: #f6efe8;
+  margin-right: 10rpx;
+}
+
+.more {
+  font-size: 21rpx;
+  color: $text-3;
+}
+
+.brief {
+  flex: 1;
+  margin-left: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.brief-main {
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.brief-sub {
+  font-size: 20rpx;
+  color: $text-3;
+  margin-top: 6rpx;
+}
+
+.dishes {
+  background: #fdfaf6;
+  border-radius: 16rpx;
+  padding: 6rpx 18rpx;
+}
+
+.dish {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14rpx 0;
+  border-bottom: 2rpx solid #f4ede6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.dish-name {
+  font-size: 25rpx;
+  color: $text;
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.dish-serves {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: $brand;
+}
+
+.toggle {
+  display: block;
+  font-size: 21rpx;
+  color: $text-3;
+  padding: 12rpx 0 6rpx;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18rpx;
+  margin-top: 14rpx;
+  border-top: 2rpx solid $line;
+}
+
+.acts {
+  display: flex;
+}
+
+.act {
+  height: 60rpx;
+  line-height: 56rpx;
+  padding: 0 24rpx;
+  border-radius: 30rpx;
+  border: 2rpx solid #e9ded3;
+  color: $text-2;
+  font-size: 23rpx;
+  margin-left: 14rpx;
+
+  &.primary {
+    border-color: $brand;
+    color: $brand;
+    font-weight: 600;
+  }
+
+  &.danger {
+    color: #b06a5c;
+    border-color: #f0d9d2;
+    margin-left: 0;
+  }
+}

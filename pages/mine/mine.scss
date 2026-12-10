@@ -1,0 +1,330 @@
+/* mine.scss —— 对应 mine.vue 的样式（通过 .vue 里的 @import 引入） */
+
+.page {
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 60rpx;
+}
+
+.header {
+  position: relative;
+  background: $grad-brand;
+  padding: 0 32rpx 86rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  overflow: hidden;
+}
+
+.header-deco {
+  position: absolute;
+  left: -60rpx;
+  bottom: -120rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 150rpx;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav {
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  padding-right: 170rpx;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.avatar {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 58rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.35);
+  background: #fff;
+}
+
+.user-main {
+  flex: 1;
+  margin-left: 22rpx;
+  min-width: 0;
+}
+
+/* 昵称行：名字 + 编辑笔，整行可点 */
+.user-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.user-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #fff;
+  max-width: 380rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  /* 还没设置时弱化显示，暗示可点 */
+  &.empty {
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 500;
+  }
+}
+
+/* 昵称下方的轻提示（重名 / 已保存） */
+.name-tip {
+  display: block;
+  margin-top: 10rpx;
+  padding: 8rpx 14rpx;
+  border-radius: 10rpx;
+  font-size: 21rpx;
+  line-height: 1.45;
+  animation: tipIn 0.18s ease;
+
+  &.warn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2rpx solid rgba(255, 255, 255, 0.34);
+    color: #fff;
+  }
+
+  &.ok {
+    background: rgba(255, 255, 255, 0.92);
+    color: #c9502a;
+    font-weight: 600;
+  }
+}
+
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6rpx);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.name-edit {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.user-sub {
+  display: block;
+  font-size: 21rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 10rpx;
+  line-height: 1.5;
+}
+
+/* 统计 */
+.stats {
+  display: flex;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2rpx solid rgba(255, 255, 255, 0.75);
+  border-radius: 24rpx;
+  margin: -56rpx 24rpx 0;
+  padding: 28rpx 0;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 8rpx 24rpx rgba(18, 32, 45, 0.06);
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+
+  & + .stat::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10rpx;
+    bottom: 10rpx;
+    width: 2rpx;
+    background: $line;
+  }
+}
+
+.stat-num {
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: $text-3;
+  margin-top: 8rpx;
+}
+
+/* 卡片 */
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 20rpx 24rpx 0;
+  padding: 26rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.card-title {
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.card-sub,
+.card-more {
+  font-size: 22rpx;
+  color: $text-3;
+}
+
+.mini-empty {
+  padding: 34rpx 0;
+}
+
+.mini-empty-text {
+  font-size: 22rpx;
+  color: $text-3;
+  line-height: 1.6;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid $line;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.row-img {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 14rpx;
+  background: #f6efe8;
+  flex-shrink: 0;
+}
+
+.row-info {
+  flex: 1;
+  margin-left: 18rpx;
+  min-width: 0;
+}
+
+.row-name {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.row-meta {
+  display: block;
+  font-size: 20rpx;
+  color: $text-3;
+  margin-top: 6rpx;
+}
+
+.row-arrow {
+  font-size: 30rpx;
+  color: #c9ced6;
+}
+
+/* 行内小标签（订单几道菜） */
+.row-tag {
+  font-size: 19rpx;
+  color: $brand;
+  background: $brand-light;
+  border-radius: 8rpx;
+  padding: 3rpx 10rpx;
+  margin-right: 6rpx;
+  flex-shrink: 0;
+}
+
+/* 功能 */
+.list-card {
+  padding: 6rpx 26rpx;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  height: 100rpx;
+  border-bottom: 2rpx solid $line;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.feature-icon {
+  font-size: 30rpx;
+  width: 52rpx;
+}
+
+.feature-name {
+  flex: 1;
+  font-size: 27rpx;
+}
+
+.feature-extra {
+  font-size: 22rpx;
+  color: $text-3;
+  margin-right: 4rpx;
+}
+
+.arrow {
+  font-size: 30rpx;
+  color: #c9ced6;
+  margin-left: 8rpx;
+}
+
+/* 底部「清空我的数据」：低调但明确是危险操作 */
+.danger {
+  margin: 26rpx 24rpx 0;
+  height: 92rpx;
+  border-radius: 46rpx;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2rpx solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.danger-text {
+  font-size: 26rpx;
+  color: #b06a5c;
+}
+
+.version {
+  text-align: center;
+  font-size: 20rpx;
+  color: #c2c8d0;
+  padding: 34rpx 30rpx 10rpx;
+  line-height: 1.6;
+}

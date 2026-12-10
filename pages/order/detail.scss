@@ -1,0 +1,241 @@
+/* detail.scss —— 对应 detail.vue 的样式（通过 .vue 里的 @import 引入） */
+
+.page {
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 150rpx;
+}
+
+/* 状态头 */
+.hero {
+  background: $grad-brand;
+  padding: 36rpx 32rpx 40rpx;
+  border-radius: 0 0 32rpx 32rpx;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-text {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.status-sub {
+  display: block;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 10rpx;
+}
+
+.hero-right {
+  display: flex;
+  align-items: baseline;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 20rpx;
+  padding: 12rpx 22rpx;
+}
+
+.hero-num {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hero-unit {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-left: 4rpx;
+}
+
+.hero-dot {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 12rpx;
+  font-size: 22rpx;
+}
+
+/* 每道菜一张卡 */
+.dish-card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 20rpx 24rpx 0;
+  padding: 24rpx;
+}
+
+.dish-head {
+  display: flex;
+  align-items: center;
+}
+
+.dish-img {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 16rpx;
+  background: #f6efe8;
+  flex-shrink: 0;
+}
+
+.dish-info {
+  flex: 1;
+  margin-left: 18rpx;
+  min-width: 0;
+}
+
+.dish-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.dish-index {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 17rpx;
+  background: $brand-light;
+  color: $brand;
+  font-size: 19rpx;
+  font-weight: 700;
+  line-height: 34rpx;
+  text-align: center;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
+
+.dish-name {
+  font-size: 29rpx;
+  font-weight: 700;
+  max-width: 240rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dish-serves {
+  font-size: 23rpx;
+  font-weight: 700;
+  color: $brand;
+  margin-left: 10rpx;
+}
+
+.dish-meta {
+  display: block;
+  font-size: 20rpx;
+  color: $text-3;
+  margin-top: 8rpx;
+  padding-left: 44rpx;
+}
+
+.dish-link {
+  font-size: 21rpx;
+  color: $text-3;
+  flex-shrink: 0;
+}
+
+/* 食材 */
+.ing-list {
+  margin-top: 18rpx;
+  background: #fdfaf6;
+  border-radius: 16rpx;
+  padding: 4rpx 18rpx;
+}
+
+.ing-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+  border-bottom: 2rpx solid #f4ede6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.ing-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 5rpx;
+  background: #ded4c9;
+  margin-right: 14rpx;
+}
+
+.ing-row.main .ing-dot {
+  background: $brand;
+}
+
+.ing-name {
+  flex: 1;
+  font-size: 25rpx;
+  color: $text-2;
+}
+
+.ing-row.main .ing-name {
+  color: $text;
+  font-weight: 600;
+}
+
+.ing-amount {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: $text;
+}
+
+.dish-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.dish-foot-text {
+  font-size: 20rpx;
+  color: $text-3;
+}
+
+.dish-add {
+  font-size: 21rpx;
+  color: $brand;
+  font-weight: 600;
+}
+
+.page-pad {
+  height: 40rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120rpx;
+  min-height: 120rpx;
+  box-sizing: content-box;
+  padding: 0 24rpx env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 2rpx solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+}
+
+.btn-ghost {
+  width: 200rpx;
+  height: 84rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 42rpx;
+  border: 2rpx solid #e9ded3;
+  color: $text-2;
+  font-size: 25rpx;
+  margin-right: 16rpx;
+}
+
+.btn-primary.main {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 28rpx;
+}

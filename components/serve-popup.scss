@@ -1,0 +1,279 @@
+/* serve-popup.scss —— 对应 serve-popup.vue 的样式（通过 .vue 里的 @import 引入） */
+
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(42, 33, 28, 0.42);
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+  animation: fade 0.18s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* 毛玻璃面板 */
+.sheet {
+  width: 100%;
+  background: rgba(255, 253, 250, 0.9);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-radius: 36rpx 36rpx 0 0;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.9);
+  padding: 32rpx 32rpx 20rpx;
+  animation: up 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-shadow: 0 -20rpx 50rpx rgba(120, 70, 40, 0.12);
+}
+
+.head {
+  position: relative;
+  display: flex;
+  padding-bottom: 24rpx;
+  border-bottom: 2rpx solid rgba(241, 234, 226, 0.9);
+}
+
+.head-img {
+  width: 168rpx;
+  height: 168rpx;
+  border-radius: 22rpx;
+  background: #f6efe8;
+  flex-shrink: 0;
+}
+
+.head-info {
+  flex: 1;
+  margin-left: 24rpx;
+  padding-right: 56rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.head-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: $text;
+}
+
+.head-desc {
+  font-size: 23rpx;
+  color: $text-3;
+  margin-top: 8rpx;
+  line-height: 1.45;
+}
+
+.head-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.stars {
+  font-size: 20rpx;
+  color: $accent;
+  letter-spacing: 1rpx;
+  margin-right: 12rpx;
+}
+
+.meta-item {
+  font-size: 21rpx;
+  color: $text-3;
+}
+
+.meta-dot {
+  font-size: 21rpx;
+  color: $text-3;
+  margin: 0 6rpx;
+}
+
+.close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 28rpx;
+  background: rgba(246, 239, 232, 0.9);
+  color: $text-3;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 份数 */
+.serves {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 0;
+  border-bottom: 2rpx solid rgba(241, 234, 226, 0.9);
+}
+
+.serves-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.serves-title {
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.serves-tip {
+  font-size: 21rpx;
+  color: $text-3;
+  margin-top: 6rpx;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.step {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  background: #f8f2ec;
+  color: $text-2;
+  font-size: 34rpx;
+  line-height: 60rpx;
+  text-align: center;
+
+  &.on {
+    background: $grad-btn;
+    color: #fff;
+  }
+
+  &.off {
+    color: #d8cfc6;
+  }
+}
+
+.serves-num {
+  width: 96rpx;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+/* 食材 */
+.ing-box {
+  padding: 24rpx 0 8rpx;
+}
+
+.ing-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.ing-title {
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.ing-more {
+  font-size: 20rpx;
+  color: $text-3;
+}
+
+.ing-list {
+  background: rgba(255, 255, 255, 0.66);
+  border-radius: 18rpx;
+  padding: 6rpx 18rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.ing-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 2rpx solid rgba(241, 234, 226, 0.7);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.ing-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 5rpx;
+  background: #ded4c9;
+  margin-right: 14rpx;
+
+  &.main {
+    background: $brand;
+  }
+}
+
+.ing-name {
+  flex: 1;
+  font-size: 25rpx;
+  color: $text-2;
+}
+
+.ing-amount {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: $brand;
+}
+
+.ing-more-line {
+  display: block;
+  font-size: 20rpx;
+  color: $text-3;
+  padding: 12rpx 0 4rpx;
+}
+
+/* 底部 */
+.foot {
+  display: flex;
+  align-items: center;
+  padding-top: 24rpx;
+  margin-top: 8rpx;
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+.clear-btn {
+  width: 150rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border-radius: 42rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid #e9ded3;
+  color: $text-2;
+  font-size: 26rpx;
+  margin-right: 16rpx;
+}
+
+.confirm {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 28rpx;
+}

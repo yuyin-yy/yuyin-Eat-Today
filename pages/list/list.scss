@@ -1,0 +1,337 @@
+/* list.scss —— 对应 list.vue 的样式（通过 .vue 里的 @import 引入） */
+
+.page {
+  min-height: 100vh;
+  background: $bg;
+  padding: 16rpx 0 40rpx;
+}
+
+/* 切换 */
+.switch {
+  display: flex;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24rpx;
+  margin: 8rpx 24rpx 0;
+  padding: 8rpx;
+}
+
+.switch-item {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 18rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  &.on {
+    background: $brand;
+
+    .switch-text,
+    .switch-sub {
+      color: #fff;
+    }
+  }
+}
+
+.switch-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: $text-2;
+}
+
+.switch-sub {
+  font-size: 19rpx;
+  color: $text-3;
+  margin-top: 2rpx;
+}
+
+.hint {
+  padding: 20rpx 32rpx 0;
+}
+
+.hint-text {
+  font-size: 21rpx;
+  color: $text-3;
+}
+
+/* 按菜：每道菜一张卡 */
+.dish-card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 18rpx 24rpx 0;
+  padding: 24rpx;
+}
+
+.dish-head {
+  display: flex;
+  align-items: center;
+}
+
+.dish-index {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 18rpx;
+  background: $brand-light;
+  color: $brand;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 36rpx;
+  text-align: center;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.dish-img {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 16rpx;
+  background: #f6efe8;
+  flex-shrink: 0;
+}
+
+.dish-info {
+  flex: 1;
+  margin-left: 16rpx;
+  min-width: 0;
+}
+
+.dish-name {
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.dish-meta {
+  display: block;
+  font-size: 20rpx;
+  color: $text-3;
+  margin-top: 8rpx;
+}
+
+.dish-link {
+  font-size: 21rpx;
+  color: $text-3;
+  flex-shrink: 0;
+}
+
+.ing-list {
+  margin-top: 18rpx;
+  background: #fdfaf6;
+  border-radius: 16rpx;
+  padding: 4rpx 18rpx;
+}
+
+.ing-row {
+  display: flex;
+  align-items: center;
+  padding: 13rpx 0;
+  border-bottom: 2rpx solid #f4ede6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.ing-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 5rpx;
+  background: #ded4c9;
+  margin-right: 14rpx;
+}
+
+.ing-row.main .ing-dot {
+  background: $brand;
+}
+
+.ing-name {
+  flex: 1;
+  font-size: 24rpx;
+  color: $text-2;
+}
+
+.ing-row.main .ing-name {
+  color: $text;
+  font-weight: 600;
+}
+
+.ing-amount {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.dish-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.dish-foot-text {
+  font-size: 20rpx;
+  color: $text-3;
+}
+
+.dish-add {
+  font-size: 21rpx;
+  color: $brand;
+  font-weight: 600;
+}
+
+/* 合并视图 */
+.merge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 32rpx 12rpx;
+}
+
+.merge-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.merge-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.merge-sub {
+  font-size: 21rpx;
+  color: $text-3;
+  margin-top: 6rpx;
+}
+
+.merge-tools {
+  display: flex;
+}
+
+.merge-tool {
+  font-size: 22rpx;
+  color: $text-2;
+  margin-left: 22rpx;
+
+  &.danger {
+    color: $accent-deep;
+  }
+}
+
+.progress {
+  height: 8rpx;
+  background: #ece3d9;
+  border-radius: 4rpx;
+  margin: 6rpx 32rpx 0;
+  overflow: hidden;
+}
+
+.progress-inner {
+  height: 100%;
+  border-radius: 4rpx;
+  background: $grad-btn;
+  transition: width 0.25s;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 22rpx 24rpx 0;
+  padding: 4rpx 26rpx;
+}
+
+.mrow {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid $line;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.done {
+    .m-name {
+      color: #bdb1a6;
+      text-decoration: line-through;
+    }
+
+    .m-amount {
+      color: #bdb1a6;
+    }
+  }
+}
+
+.check {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 22rpx;
+  border: 2rpx solid #ded4c9;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.on {
+    background: $brand;
+    border-color: $brand;
+  }
+}
+
+.check-icon {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.m-main {
+  flex: 1;
+  margin-left: 18rpx;
+  min-width: 0;
+}
+
+.m-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.m-name {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.m-amount {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: $brand;
+}
+
+.m-from {
+  display: block;
+  font-size: 20rpx;
+  color: $text-3;
+  margin-top: 6rpx;
+}
+
+.m-del {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c9bdb2;
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.tip {
+  font-size: 21rpx;
+  color: $text-3;
+  padding: 22rpx 40rpx 0;
+  line-height: 1.6;
+}
+
+.page-pad {
+  height: 40rpx;
+}

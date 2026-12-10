@@ -1,0 +1,128 @@
+/* App.scss —— 对应 App.vue 的样式（通过 .vue 里的 @import 引入） */
+
+page {
+  background-color: $bg;
+  color: $text;
+  font-size: 28rpx;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+image,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* 通用卡片（默认实色，加 .glass 变毛玻璃） */
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+}
+
+/* 毛玻璃工具类：用于浮在彩色/图片上的容器 */
+.glass {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2rpx solid rgba(255, 255, 255, 0.72);
+}
+
+/* 底部固定操作条用的浓一点的玻璃 */
+.glass-bar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 2rpx solid rgba(255, 255, 255, 0.9);
+}
+
+/* 主按钮 */
+.btn-primary {
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  background: $grad-btn;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(216, 85, 47, 0.24);
+
+  &.plain {
+    background: #fff;
+    color: $brand;
+    border: 2rpx solid $brand;
+    box-shadow: none;
+  }
+
+  &.disabled {
+    background: #d8cfc6;
+    box-shadow: none;
+  }
+}
+
+/* 空态 */
+.empty {
+  padding: 120rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  .empty-icon {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 80rpx;
+    background: #f6efe8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 68rpx;
+    margin-bottom: 24rpx;
+  }
+
+  .empty-text {
+    font-size: 26rpx;
+    color: $text-3;
+  }
+
+  .empty-tip {
+    font-size: 22rpx;
+    color: #bdb1a6;
+    margin-top: 14rpx;
+    padding: 0 60rpx;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .empty-btn {
+    margin-top: 32rpx;
+    padding: 0 48rpx;
+    height: 72rpx;
+    line-height: 72rpx;
+    border-radius: 36rpx;
+    background: $brand;
+    color: #fff;
+    font-size: 26rpx;
+  }
+}
+
+/* 单行省略 */
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 强调数字 */
+.price {
+  color: $accent-deep;
+  font-weight: 700;
+  font-family: -apple-system, 'PingFang SC', sans-serif;
+
+  .unit {
+    font-size: 22rpx;
+    margin-right: 2rpx;
+  }
+}

@@ -1,0 +1,84 @@
+/* learned.scss —— 我学会的菜列表 */
+
+.page {
+  min-height: 100vh;
+  background: $bg;
+  padding: 16rpx 0 40rpx;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  padding: 16rpx 36rpx 8rpx;
+}
+
+.head-title {
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.head-sub {
+  font-size: 23rpx;
+  color: $text-3;
+  margin-left: 16rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 20rpx 24rpx 0;
+  padding: 4rpx 26rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid $line;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.row-img {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 16rpx;
+  background: #f6efe8;
+  flex-shrink: 0;
+}
+
+.row-info {
+  flex: 1;
+  margin-left: 18rpx;
+  min-width: 0;
+}
+
+.row-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.row-meta {
+  display: block;
+  font-size: 20rpx;
+  color: $text-3;
+  margin-top: 8rpx;
+}
+
+.row-remove {
+  font-size: 22rpx;
+  color: $text-3;
+  border: 2rpx solid #e9ded3;
+  border-radius: 24rpx;
+  padding: 8rpx 16rpx;
+  flex-shrink: 0;
+}
+
+.tip {
+  font-size: 21rpx;
+  color: $text-3;
+  padding: 24rpx 40rpx 0;
+  line-height: 1.6;
+}

@@ -1,0 +1,38 @@
+{
+    "name" : "今天吃什么",
+    "appid" : "",
+    "description" : "生活实用类小程序：精确量化菜谱 + 食材反查 + 买菜清单（内容形态参考开源项目 HowToCook）",
+    "versionName" : "1.0.0",
+    "versionCode" : "100",
+    "transformPx" : false,
+    "app-plus" : {
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3
+    },
+    "quickapp" : {},
+    "mp-weixin" : {
+        "appid" : "wx98b7871dd464a823",
+        "setting" : {
+            "es6" : true,
+            "postcss" : true,
+            "minified" : true
+        },
+        "usingComponents" : true,
+        "darkmode" : false,
+        "lazyCodeLoading" : "requiredComponents"
+    },
+    "mp-alipay" : {
+        "usingComponents" : true
+    },
+    "h5" : {
+        "router" : {
+            "mode" : "hash"
+        },
+        "title" : "今天吃什么",
+        "devServer" : {
+            "https" : true
+        }
+    },
+    "vueVersion" : "3"
+}

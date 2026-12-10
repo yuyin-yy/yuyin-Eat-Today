@@ -1,0 +1,417 @@
+/* detail.scss —— 对应 detail.vue 的样式（通过 .vue 里的 @import 引入） */
+
+.page {
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 150rpx;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 520rpx;
+  background: linear-gradient(160deg, #eef7f4, #dcefe8);
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160rpx;
+  background: linear-gradient(180deg, rgba(246, 247, 249, 0), rgba(246, 247, 249, 0.95));
+}
+
+.hero-badges {
+  position: absolute;
+  left: 28rpx;
+  bottom: 56rpx;
+  display: flex;
+}
+
+.badge {
+  font-size: 21rpx;
+  color: #fff;
+  background: rgba(11, 124, 110, 0.86);
+  border-radius: 20rpx;
+  padding: 6rpx 18rpx;
+  margin-right: 12rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 20rpx 24rpx 0;
+  padding: 28rpx;
+}
+
+.info {
+  margin-top: -40rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.name {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.desc {
+  display: block;
+  font-size: 25rpx;
+  color: $text-3;
+  margin-top: 10rpx;
+  line-height: 1.5;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.stars {
+  font-size: 22rpx;
+  color: $accent;
+  letter-spacing: 1rpx;
+  margin-right: 12rpx;
+}
+
+.meta-text {
+  font-size: 21rpx;
+  color: $text-3;
+  margin-right: 18rpx;
+}
+
+/* 份数 */
+.serves-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.serves-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.serves-title {
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.serves-tip {
+  font-size: 21rpx;
+  color: $text-3;
+  margin-top: 6rpx;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.step {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  background: #f8f2ec;
+  color: $text-2;
+  font-size: 32rpx;
+  line-height: 56rpx;
+  text-align: center;
+
+  &.on {
+    background: $brand;
+    color: #fff;
+  }
+
+  &.off {
+    color: #c9ced6;
+  }
+}
+
+.serves-num {
+  width: 80rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+/* 卡片头 */
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.card-sub {
+  font-size: 20rpx;
+  color: $text-3;
+}
+
+.add-all {
+  font-size: 23rpx;
+  color: $brand;
+  font-weight: 600;
+}
+
+/* 食材行 */
+.ing-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid $line;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.ing-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #dde2e8;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+
+  &.main {
+    background: $brand;
+  }
+}
+
+.ing-name {
+  flex: 1;
+  font-size: 27rpx;
+  color: $text;
+}
+
+.ing-amount {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: $text-2;
+  margin-right: 18rpx;
+}
+
+.ing-add {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 26rpx;
+  background: $brand-light;
+  color: $brand;
+  font-size: 28rpx;
+  line-height: 50rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ing-tip {
+  font-size: 20rpx;
+  color: $text-3;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx dashed $line;
+  line-height: 1.6;
+}
+
+/* 步骤 */
+.step-row {
+  display: flex;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid $line;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.step-index {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 22rpx;
+  background: $brand-light;
+  color: $brand;
+  font-size: 23rpx;
+  font-weight: 700;
+  line-height: 44rpx;
+  text-align: center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-text {
+  font-size: 26rpx;
+  color: $text;
+  line-height: 1.65;
+}
+
+.step-timer {
+  margin-top: 14rpx;
+}
+
+.timer-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 54rpx;
+  padding: 0 20rpx;
+  border-radius: 27rpx;
+  background: $warm-bg;
+  border: 2rpx solid $warm-line;
+  font-size: 22rpx;
+  color: #a84a14;
+}
+
+.timer-icon {
+  margin-right: 8rpx;
+}
+
+.timer-running {
+  display: inline-flex;
+  align-items: center;
+  height: 54rpx;
+  padding: 0 10rpx 0 20rpx;
+  border-radius: 27rpx;
+  background: $brand;
+}
+
+.timer-count {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.timer-stop {
+  margin-left: 16rpx;
+  height: 38rpx;
+  line-height: 38rpx;
+  padding: 0 16rpx;
+  border-radius: 19rpx;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 20rpx;
+}
+
+.step-done {
+  margin-top: 24rpx;
+  height: 76rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border-radius: 38rpx;
+  border: 2rpx dashed #e6dbcf;
+  font-size: 25rpx;
+  color: $text-2;
+
+  /* 已学会：实心描边 + 品牌色 */
+  &.on {
+    border-style: solid;
+    border-color: $brand;
+    background: $brand-light;
+    color: $brand;
+    font-weight: 600;
+  }
+}
+
+/* 贴士 */
+.tip-row {
+  display: flex;
+  padding: 8rpx 0;
+}
+
+.tip-dot {
+  color: $brand;
+  font-size: 26rpx;
+  margin-right: 10rpx;
+  line-height: 1.6;
+}
+
+.tip-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: $text-2;
+  line-height: 1.65;
+}
+
+.page-pad {
+  height: 40rpx;
+}
+
+/* 底部 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120rpx;
+  min-height: 120rpx;
+  box-sizing: content-box;
+  padding: 0 24rpx env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 2rpx solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  box-shadow: 0 -6rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.cart-entry {
+  width: 136rpx;
+  height: 84rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 42rpx;
+  border: 2rpx solid #e9ded3;
+  color: $text-2;
+  font-size: 25rpx;
+  margin-right: 14rpx;
+}
+
+.fav-btn {
+  width: 130rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-icon {
+  font-size: 36rpx;
+  color: #d5dae0;
+  line-height: 1;
+
+  &.on {
+    color: #e8607a;
+  }
+}
+
+.fav-text {
+  font-size: 20rpx;
+  color: $text-3;
+  margin-top: 4rpx;
+}
+
+.btn-primary.main {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 28rpx;
+}

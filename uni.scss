@@ -1,0 +1,36 @@
+/* 全局 SCSS 变量：uni-app 会自动注入到每个 vue 文件的 style 中
+ * v3 配色：暖橙主色 + 奶油底 + 毛玻璃质感（厨房 / 食欲感）
+ */
+
+$brand: #e2603a;          // 主色：南瓜橙
+$brand-2: #f08a5d;        // 渐变亮端
+$brand-light: #fdede4;    // 浅色底（标签、chip 选中）
+$accent: #f2a93b;         // 蜂蜜黄（角标、星级）
+$accent-deep: #c9502a;    // 深橙（价格、强调）
+
+$warm-bg: #fff6e9;        // 暖黄卡片底
+$warm-line: #f9dcc0;      // 暖黄描边
+
+$text: #2a211c;           // 深褐（正文）
+$text-2: #5c5048;
+$text-3: #9c9189;
+$line: #f1eae2;
+$bg: #fbf7f2;             // 奶油白页面底
+
+/* 渐变 */
+$grad-brand: linear-gradient(150deg, #d8552f 0%, #e2603a 50%, #f08a5d 100%);
+$grad-btn: linear-gradient(135deg, #ec6f45, #d8552f);
+
+/* 毛玻璃 */
+@mixin glass($alpha: 0.78, $blur: 18px) {
+  background: rgba(255, 255, 255, $alpha);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
+}
+
+@mixin glass-dark($alpha: 0.55, $blur: 20px) {
+  background: rgba(42, 33, 28, $alpha);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
