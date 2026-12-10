@@ -1,0 +1,21 @@
+# uni-app / HBuilderX 编译产物（可随时重新生成，不进仓库）
+unpackage/
+dist/
+
+# 微信开发者工具的个人配置（含本机路径，官方建议不共享）
+project.private.config.json
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器 / IDE
+.hbuilderx/
+.vscode/
+.idea/
+
+# 本地临时文件
+*.log
+*.tmp
