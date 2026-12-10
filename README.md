@@ -1,11 +1,24 @@
-# 今天吃什么 · 生活实用小程序
+# 今天吃什么
 
-**60 道菜谱**，全部量化到克 / 毫升 / 分钟（不写「适量」「少许」），支持**按份数自动换算**、**食材反查**、**下单 → 自动合并的买菜清单**。内容形态参考开源项目 [HowToCook《程序员做饭指南》](https://howtocook.aiursoft.com/Dashboard)（**Unlicense 公共领域**）。
+**60 道量化菜谱**，每道都写清克数、毫升和分钟——没有「适量」「少许」。摇一道、按份数自动换算，下单后自动合并成一张买菜清单。
 
-- 技术栈：uni-app + Vue3（`<script setup>`）
-- 后端：**纯本地**（订单 / 收藏 / 清单存 Storage），**不需要登录**；可平滑切到云开发
-- 视觉：暖橙 + 奶油底，浮层用毛玻璃（glassmorphism）
-- 素材：程序生成（`tools/gen_assets.py`），未接真实菜品图
+> 内容形态参考开源项目 [HowToCook《程序员做饭指南》](https://howtocook.aiursoft.com/Dashboard)（**Unlicense 公共领域**）。
+
+| 菜谱库里的真实菜品图（示例） | | |
+|---|---|---|
+| ![](./static/img/recipes/m01.jpg) | ![](./static/img/recipes/v03.jpg) | ![](./static/img/recipes/f05.jpg) |
+
+## 速览
+
+| 项 | 内容 |
+|---|---|
+| 技术栈 | uni-app + Vue3 `<script setup>`，HBuilderX 工程，**零 npm 依赖**（打开就能跑） |
+| 数据 | 60 道菜谱（荤 12 / 素 11 / 水产 9 / 汤粥 9 / 主食 8 / 早餐 5 / 甜品 6）· 约 500 条食材 · 约 550 个步骤 |
+| 图片 | 60 张真实菜品照，340px JPG，平均 17 KB，共 1.0 MB；本地优先，缺图自动走云存储 |
+| 存储 | `Storage` 本地优先 + 微信云开发异步同步（800ms 防抖）；未配云环境自动降级为纯本地 |
+| 登录 | 微信静默登录（openid）+ 自填昵称；不采集头像与手机号，无需隐私保护指引 |
+| 主包体积 | 约 1.5 MB（上限 2 MB） |
+| 状态 | 页面开发完成，尚未提审 |
 
 ## 一、页面结构（4 Tab + 2 详情页）
 
@@ -85,11 +98,13 @@
 chaxu-tea/
 ├── pages.json                    # 6 个页面 + 4 项 tabBar（首页/菜谱/订单/我的）
 ├── common/
-│   ├── config.js                 # ★ 云开发环境 ID、图片根地址（改这里就能换真图）
+│   ├── config.js                 # ★ 云开发环境 ID、图片根地址、imageMode（一行切换本地/云端）
 │   ├── cloud.js                  # 云开发封装：初始化 / 读写 user_data（没配环境自动降级）
-│   ├── data.js                   # 聚合层：合并 7 个分类 + 搜索/随机/星级
+│   ├── data.js                   # 聚合层：合并 7 个分类 + 注入 cid/img + 搜索/随机/星级
+│   ├── image-map.js              # 本地图登记表（id → /static/img/recipes/xxx.jpg）
+│   ├── img.js                    # 全站图片兜底：imgOf() / onImgErr()，云端失败自动退本地
 │   ├── recipes/                  # 菜谱数据，一个分类一个文件（共 60 道）
-│   ├── store.js                  # 订单 / 收藏 / 做过 / 买菜清单
+│   ├── store.js                  # 订单 / 收藏 / 学会 / 已选 / 买菜清单
 │   └── util.js                   # 时间、用量、倒计时格式化
 ├── App.vue / App.scss            # 全局入口（全局样式在 App.scss）
 ├── components/
@@ -110,8 +125,10 @@ chaxu-tea/
 │   ├── order/detail.scss
 │   ├── list/list.vue             # 买菜清单（按菜看 / 合并买 双视图）
 │   ├── list/list.scss
-│   ├── mine/mine.vue             # 我的厨房
-│   └── mine/mine.scss
+│   ├── mine/mine.vue             # 我的厨房（头像 / 昵称可改 / 统计 / 三区块预览）
+│   ├── mine/favorites.vue        # 我的收藏（全量）
+│   ├── mine/learned.vue          # 我学会的菜（全量）
+│   └── mine/*.scss
 ├── static/
 │   ├── img/food-*.png            # 分类插画（程序生成，缺图时兜底）
 │   ├── img/recipes/*.jpg         # ★ 真实菜品图（60 张，340px，共 1.0MB）
