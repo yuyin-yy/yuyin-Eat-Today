@@ -2,6 +2,8 @@
 
 **60 道量化菜谱**，每道都写清克数、毫升和分钟——没有「适量」「少许」。摇一道、按份数自动换算，下单后自动合并成一张买菜清单。
 
+*Today What to Eat — a WeChat Mini Program (uni-app + Vue3 + WeChat Cloud) with 60 quantified Chinese recipes: shake to pick one, scale the servings, and get a merged grocery list.*
+
 > 内容形态参考开源项目 [HowToCook《程序员做饭指南》](https://howtocook.aiursoft.com/Dashboard)（**Unlicense 公共领域**）。
 
 | 菜谱库里的真实菜品图（示例） | | |
